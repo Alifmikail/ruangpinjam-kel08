@@ -8,12 +8,13 @@ import 'halaman_detail.dart';
 /// Tab Ruang: daftar ruang dari API dengan filter jenis dan pencarian kode.
 class HalamanRuang extends StatefulWidget {
   final RuangService service;
-  final ValueChanged<Ruang> onAjukan;
+  /// Null berarti pengguna tidak boleh mengajukan, misalnya pengelola.
+  final ValueChanged<Ruang>? onAjukan;
 
   const HalamanRuang({
     super.key,
     required this.service,
-    required this.onAjukan,
+    this.onAjukan,
   });
 
   @override
@@ -68,7 +69,7 @@ class _HalamanRuangState extends State<HalamanRuang> {
       MaterialPageRoute(builder: (_) => HalamanDetail(ruang: ruang)),
     );
     if (!mounted) return;
-    if (ajukan == true) widget.onAjukan(ruang);
+    if (ajukan == true) widget.onAjukan?.call(ruang);
   }
 
   @override

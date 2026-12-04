@@ -1,14 +1,43 @@
 import 'package:flutter/material.dart';
 
 import '../config.dart';
+import '../models/pengguna.dart';
 import '../services/ruang_service.dart';
 import 'halaman_gedung.dart';
 
-/// Tab Profil: identitas pengguna dan akses ke daftar gedung.
+/// Tab Profil: identitas pengguna yang sedang login dan akses ke daftar gedung.
 class HalamanProfil extends StatelessWidget {
   final RuangService service;
+  final Pengguna pengguna;
+  final VoidCallback? onKeluar;
 
-  const HalamanProfil({super.key, required this.service});
+  const HalamanProfil({
+    super.key,
+    required this.service,
+    this.pengguna = const Pengguna.tamu(),
+    this.onKeluar,
+  });
+
+  Future<void> _konfirmasiKeluar(BuildContext context) async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Keluar dari akun?'),
+        content: const Text('Anda perlu memasukkan NIM dan sandi lagi.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Keluar'),
+          ),
+        ],
+      ),
+    );
+    if (yakin == true) onKeluar?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,21 +50,39 @@ class HalamanProfil extends StatelessWidget {
         Center(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
-            child: Image.asset('assets/images/logo.png', width: 96),
+            child: Image.asset(
+              'assets/images/logo.png',
+              width: 96,
+              height: 96,
+              errorBuilder: (_, __, ___) =>
+                  Icon(Icons.account_circle_rounded, size: 96, color: cs.primary),
+            ),
           ),
         ),
         const SizedBox(height: 16),
         Center(
           child: Text(
-            'Muhammad Alif Mikail Widayaka',
+            pengguna.nama,
             textAlign: TextAlign.center,
             style: teks.titleLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
         Center(
           child: Text(
-            'NIM 102022300094 · S1 Sistem Informasi',
+            'NIM ${pengguna.nim}',
             style: TextStyle(color: cs.onSurfaceVariant),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: Chip(
+            avatar: Icon(
+              pengguna.pengelola
+                  ? Icons.verified_user_rounded
+                  : Icons.school_rounded,
+              size: 16,
+            ),
+            label: Text(pengguna.pengelola ? 'Pengelola Sarana' : 'Mahasiswa'),
           ),
         ),
         const SizedBox(height: 24),
@@ -67,6 +114,18 @@ class HalamanProfil extends StatelessWidget {
             ],
           ),
         ),
+        if (onKeluar != null) ...[
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () => _konfirmasiKeluar(context),
+            icon: const Icon(Icons.logout_rounded),
+            label: const Text('Keluar'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: cs.error,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+          ),
+        ],
       ],
     );
   }

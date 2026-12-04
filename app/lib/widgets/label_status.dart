@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/pengajuan.dart';
 
-/// Penanda status pengajuan. Warnanya diambil dari colorScheme.
+/// Penanda status pengajuan. Warna dan ikonnya menyesuaikan status.
 class LabelStatus extends StatelessWidget {
   final StatusPengajuan status;
 
@@ -11,9 +11,29 @@ class LabelStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final disetujui = status == StatusPengajuan.disetujui;
-    final latar = disetujui ? cs.primaryContainer : cs.tertiaryContainer;
-    final depan = disetujui ? cs.onPrimaryContainer : cs.onTertiaryContainer;
+
+    final (Color latar, Color depan, IconData ikon) = switch (status) {
+      StatusPengajuan.disetujui => (
+          cs.primaryContainer,
+          cs.onPrimaryContainer,
+          Icons.check_circle_rounded,
+        ),
+      StatusPengajuan.menunggu => (
+          cs.tertiaryContainer,
+          cs.onTertiaryContainer,
+          Icons.hourglass_top_rounded,
+        ),
+      StatusPengajuan.ditolak => (
+          cs.errorContainer,
+          cs.onErrorContainer,
+          Icons.cancel_rounded,
+        ),
+      StatusPengajuan.dibatalkan => (
+          cs.surfaceContainerHighest,
+          cs.onSurfaceVariant,
+          Icons.block_rounded,
+        ),
+    };
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -24,11 +44,7 @@ class LabelStatus extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            disetujui ? Icons.check_circle_rounded : Icons.hourglass_top_rounded,
-            size: 14,
-            color: depan,
-          ),
+          Icon(ikon, size: 14, color: depan),
           const SizedBox(width: 4),
           Text(
             status.label,

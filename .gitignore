@@ -4,3 +4,6 @@ android/.gradle/
 **/build/
 **/.dart_tool/
 .DS_Store
+
+# hasil menjalankan test lokal
+hasil-*.txt
