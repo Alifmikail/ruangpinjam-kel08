@@ -20,7 +20,8 @@ Proyek Pengembangan Aplikasi Bergerak (BBK4DBB3)
 
 https://drive.google.com/file/d/1uZ1bwI5jZaNgTvdpe9Z5J7JUwlbsC-uh/view?usp=sharing
 
-> Video di atas merekam versi UTS. Video untuk Tugas Besar menyusul setelah fitur persetujuan selesai diuji.
+> Video di atas merekam versi UTS. Seluruh fitur Tugas Besar sudah diuji di emulator Android
+> (lihat Tangkapan layar); video demo versi Tugas Besar menyusul.
 
 ---
 
@@ -170,9 +171,21 @@ Endpoint bertanda 🔒 membutuhkan header `Authorization: Bearer <token>`.
 
 ## Tangkapan layar
 
-| Daftar ruang | Detail ruang | Form pengajuan | Pengajuan saya |
+### Sisi mahasiswa
+
+| Masuk | Daftar ruang | Detail ruang | Form pengajuan |
 |---|---|---|---|
-| ![](screenshots/01_ruang.png) | ![](screenshots/02_detail.png) | ![](screenshots/03_form.png) | ![](screenshots/04_pengajuan.png) |
+| ![](screenshots/05_login.png) | ![](screenshots/01_ruang.png) | ![](screenshots/02_detail.png) | ![](screenshots/03_form.png) |
+
+| Pengajuan saya | Jadwal bentrok ditolak | Catatan dari pengelola |
+|---|---|---|
+| ![](screenshots/04_pengajuan.png) | ![](screenshots/06_bentrok.png) | ![](screenshots/10_catatan_mahasiswa.png) |
+
+### Sisi pengelola
+
+| Panel kelola | Alasan penolakan | Profil pengelola |
+|---|---|---|
+| ![](screenshots/07_kelola.png) | ![](screenshots/08_tolak_alasan.png) | ![](screenshots/09_profil_pengelola.png) |
 
 ---
 
